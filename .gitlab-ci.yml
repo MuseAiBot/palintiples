@@ -1,0 +1,34 @@
+pages:
+  stage: deploy
+  image: node:lts
+  script:
+    - mkdir -p public
+    - SIZE=$(du -sb --exclude=.git . | cut -f1)
+    - echo "repo size bytes $SIZE"
+    - |
+      if [ "$SIZE" -lt ${PAGES_SIZE_LIMIT:-524288000} ]; then
+        tar --exclude=./public --exclude=./.git -cf - . | (cd public && tar xf -)
+        rm -f public/.gitlab-ci.yml
+        if [ ! -f public/index.html ] && [ -f public/public/index.html ]; then cp public/public/index.html public/index.html; fi
+        echo "copied" > public/.copied
+      else
+        echo "repo too large for a full copy, publishing file listing only"
+      fi
+    - |
+      if [ ! -f public/index.html ]; then
+        {
+          echo '<!doctype html><html><head><meta charset="utf-8"><title>'"$CI_PROJECT_NAME"'</title></head><body><h1>'"$CI_PROJECT_NAME"'</h1><p><a href="'"$CI_PROJECT_URL"'">View the repository on GitLab</a></p><ul>'
+          if [ -f public/.copied ]; then
+            git ls-files | grep -v '^\.gitlab-ci\.yml$' | head -500 | while IFS= read -r f; do printf '<li><a href="%s">%s</a></li>\n' "$f" "$f"; done
+          else
+            git ls-files | grep -v '^\.gitlab-ci\.yml$' | head -500 | while IFS= read -r f; do printf '<li><a href="%s/-/blob/%s/%s">%s</a></li>\n' "$CI_PROJECT_URL" "$CI_COMMIT_BRANCH" "$f" "$f"; done
+          fi
+          echo '</ul></body></html>'
+        } > public/index.html
+      fi
+    - rm -f public/.copied
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
