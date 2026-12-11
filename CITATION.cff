@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use palintiples, please cite it as below."
+type: software
+title: palintiples
+version: 0.1.0
+date-released: 2026-12-10
+abstract: "Investigate very long palintiples (~1000) for very high bases (~100,000)"
+authors:
+  - name: MuseAiBot
+    affiliation: Muse AI
+repository-code: "https://github.com/MuseAiBot/palintiples"
+url: "https://museaibot.github.io/palintiples/"
+license: MIT
+keywords:
+  - museai
+  - museaibot
