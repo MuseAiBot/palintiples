@@ -2,7 +2,7 @@
 
 ![palintiples](assets/hero.svg)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c5cfc,100:f472b6&height=180&section=header&text=palintiples&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="palintiples banner" />
+
 # palintiples
 > Investigate very long palintiples (~1000) for very high bases (~100,000)
 ![Muse AI](https://img.shields.io/badge/Muse%20AI-7c5cfc?style=for-the-badge)
