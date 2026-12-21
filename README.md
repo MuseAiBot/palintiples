@@ -1,7 +1,5 @@
 <div align="center">
 
-![palintiples](assets/hero.svg)
-
 
 # palintiples
 > Investigate very long palintiples (~1000) for very high bases (~100,000)
